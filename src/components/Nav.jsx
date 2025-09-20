@@ -2,6 +2,8 @@ import React from "react";
 import Maps from "../assets/map.svg";
 import Logo from "../assets/logo.svg";
 import Icon from "../assets/icon.svg";
+import { NavLink } from "react-router-dom";
+
 
 
 export default function Nav() {
@@ -38,14 +40,28 @@ export default function Nav() {
         <img src={Icon} alt="" />
       </nav>
       <div className="p-[20px] bg-[#333333] flex justify-around">
-          <div className="flex gap-[20px]">
-            <h1 className="text-white text-[14px]">Home</h1>
-            <h1 className="text-[#999999] text-[14px]">Shop</h1>
-            <h1 className="text-[#999999] text-[14px]">Pages</h1>
-            <h1 className="text-[#999999] text-[14px]">Blog</h1>
-            <h1 className="text-[#999999] text-[14px]">About Us</h1>
-            <h1 className="text-[#999999] text-[14px]">Contact Us</h1>
-          </div>
+      <div className="flex gap-[20px]">
+  <NavLink 
+    to="/" 
+    className={({ isActive }) => isActive ? "text-green-600 font-bold" : "text-gray-600"}
+  >
+    Home
+  </NavLink>
+
+  <NavLink 
+    to="/detail" 
+    className={({ isActive }) => isActive ? "text-green-600 font-bold" : "text-gray-600"}
+  >
+    Detail
+  </NavLink>
+  <div className="flex gap-[30px]">
+    <h1 className="text-[#999999] text-[14px]">Pages</h1>
+    <h1 className="text-[#999999] text-[14px]">Blog</h1>
+    <h1 className="text-[#999999] text-[14px]">About Us</h1>
+    <h1 className="text-[#999999] text-[14px]">Contact Us</h1>
+  </div>
+</div>
+
           <div>
             <h1 className="text-white text-[14px] ">(219) 555-0114</h1>
           </div>
