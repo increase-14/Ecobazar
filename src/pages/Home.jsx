@@ -29,6 +29,7 @@ import logos from "../assets/logos.svg";
 import phots from "../assets/phots.svg";
 import logotips from "../assets/logotips.svg";
 import Footer from "../components/Footer";
+import { Link } from "react-router-dom";
 
 
 
@@ -187,7 +188,8 @@ export default function Home() {
 
       <div className="flex justify-center flex-wrap gap-6 px-4 md:px-[50px] lg:px-[150px] py-5">
         {data.map((item) => (
-          <div
+          <Link
+          to={`/detail/${item.id}`}
             key={item.id}
             className="relative border border-[#E5E5E5] rounded-xl p-4 bg-white shadow-sm hover:shadow-lg transition-all duration-300 w-[220px]"
           >
@@ -238,7 +240,7 @@ export default function Home() {
                 </svg>
               </button>
             </div>
-          </div>
+          </Link>
         ))}
       </div>
       <div className="flex justify-center p-[50px]">
@@ -246,7 +248,8 @@ export default function Home() {
       </div>
       <div className="flex justify-center flex-wrap gap-6 px-4 md:px-[50px] lg:px-[150px] py-5">
         {data2.map((item) => (
-          <div
+          <Link
+          to={`/detail/${item.id}`}
             key={item.id}
             className={`relative border border-[#E5E5E5] rounded-xl p-4 bg-white shadow-sm hover:shadow-lg transition-all duration-300
         ${item.id === 1 ? "w-[600px] h-[400px] flex flex-col" : "w-[220px]"}`}
@@ -316,7 +319,7 @@ export default function Home() {
                 </svg>
               </button>
             </div>
-          </div>
+          </Link>
         ))}
       </div>
       <div className="flex justify-center bg-white mt-[50px] mb-[50px]">
@@ -340,62 +343,67 @@ export default function Home() {
         <h1 className="text-[#1A1A1A] text-[32px]">Featured Products</h1>
         <h1 className="text-[#20B526] text-[16px]">View All</h1>
       </div>
-      <div className="flex justify-center flex-wrap gap-6 px-4 md:px-[50px] lg:px-[150px] py-5">
-        {data.map((item) => (
-          <div
-            key={item.id}
-            className="relative border border-[#E5E5E5] rounded-xl p-4 bg-white shadow-sm hover:shadow-lg transition-all duration-300 w-[220px]"
-          >
-            {item.sale && (
-              <span className="absolute top-2 left-2 bg-red-500 text-white text-xs font-medium px-2 py-1 rounded">
-                Sale 50%
-              </span>
-            )}
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6 px-4 md:px-[50px] lg:px-[150px] py-5">
+  {data.map((item) => (
+    <Link
+    to={`/detail/${item.id}`}
+      key={item.id}
+      className="relative border border-[#E5E5E5] rounded-xl p-4 bg-white shadow-sm hover:shadow-lg transition-all duration-300"
+    >
+      {item.sale && (
+        <span className="absolute top-2 left-2 bg-red-500 text-white text-xs font-medium px-2 py-1 rounded">
+          Sale 50%
+        </span>
+      )}
 
-            <div className="flex justify-center mb-3">
-              <img className="w-[400px]" src={item.image} alt={item.name} />
-            </div>
-
-            <h2 className="text-[#1A1A1A] text-[16px] font-medium mb-2">
-              {item.name}
-            </h2>
-
-            <div className="flex items-center gap-2 mb-2">
-              <span className="text-[#2C742F] text-[16px] font-semibold">
-                ${item.price}
-              </span>
-              {item.oldPrice && (
-                <span className="text-gray-400 text-[14px] line-through">
-                  ${item.oldPrice}
-                </span>
-              )}
-            </div>
-
-            <div className="flex justify-between items-center">
-              <div className="text-yellow-500 text-sm">
-                {"★".repeat(item.rating)}
-                {"☆".repeat(5 - item.rating)}
-              </div>
-              <button className="w-8 h-8 flex items-center justify-center rounded-full border border-[#E5E5E5] hover:bg-green-100 transition">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-5 w-5 text-gray-500"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.293 2.293a1 1 0 00.707 1.707H17m0 0a2 2 0 11-4 0m4 0a2 2 0 104 0"
-                  />
-                </svg>
-              </button>
-            </div>
-          </div>
-        ))}
+      <div className="flex justify-center mb-3">
+        <img
+          className="max-w-full h-[150px] object-contain"
+          src={item.image}
+          alt={item.name}
+        />
       </div>
+
+      <h2 className="text-[#1A1A1A] text-[16px] font-medium mb-2">
+        {item.name}
+      </h2>
+
+      <div className="flex items-center gap-2 mb-2">
+        <span className="text-[#2C742F] text-[16px] font-semibold">
+          ${item.price}
+        </span>
+        {item.oldPrice && (
+          <span className="text-gray-400 text-[14px] line-through">
+            ${item.oldPrice}
+          </span>
+        )}
+      </div>
+
+      <div className="flex justify-between items-center">
+        <div className="text-yellow-500 text-sm">
+          {"★".repeat(item.rating)}
+          {"☆".repeat(5 - item.rating)}
+        </div>
+        <button className="w-8 h-8 flex items-center justify-center rounded-full border border-[#E5E5E5] hover:bg-green-100 transition">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            className="h-5 w-5 text-gray-500"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="2"
+              d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.293 2.293a1 1 0 00.707 1.707H17m0 0a2 2 0 11-4 0m4 0a2 2 0 104 0"
+            />
+          </svg>
+        </button>
+      </div>
+    </Link>
+  ))}
+</div>
       <h1 className="text-center p-[30px] text-[#1A1A1A] text-[32px]">Latest News</h1>
       <div className="flex justify-evenly items-center p-[50px]">
        <div  className="w-[420px] h-[440px] shadow-[0px_20px_50px_rgba(0,0,0,0.08)]">
@@ -422,7 +430,7 @@ export default function Home() {
       </div>
       <div className="bg-[#F2F2F2] p-[50px]">
         <h1 className="text-[#1A1A1A] text-[32px] pl-[100px]">Client Testimonials</h1>
-        <div className="flex justify-evenly p-[50px]">
+        <div className="flex flex-wrap justify-evenly p-[50px]">
           <div className="w-[420px] h-[200px] bg-white p-[20px] rounded-xl">
           <p className="text-[#4D4D4D] w-[350px]">Pellentesque eu nibh eget mauris congue mattis mattis nec tellus. Phasellus imperdiet elit eu magna dictum, bibendum cursus velit sodales. Donec sed neque eget</p>
           <div className="flex justify-between items-center p-[10px]">
@@ -449,7 +457,7 @@ export default function Home() {
           </div>
         </div>
       </div>
-      <div className="flex justify-center p-[40px]">
+      <div className="flex  justify-center p-[40px]">
         <img src={logos} alt="" />
       </div>
       <div className="flex justify-center cursor-pointer p-[40px]">
@@ -460,7 +468,7 @@ export default function Home() {
         <h1 className="text-[#1A1A1A] text-[24px]">Subcribe our Newsletter</h1>
         <p className="text-[#999999] text-[14px] w-[400px]">Pellentesque eu nibh eget mauris congue mattis mattis nec tellus. Phasellus imperdiet elit eu magna.</p>
       </div>
-      <div className="flex p-[20px]">
+      <div className="flex-gri p-[20px]">
           <input
             className="w-[400px] h-[50px] border border-gray-300 rounded-l-xl px-3 outline-none"
             type="text"
@@ -470,7 +478,6 @@ export default function Home() {
             Search
           </button>
         </div>
-        <img src={logotips} alt="" />
       </div>
       <Footer/>
     </div>
