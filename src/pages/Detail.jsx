@@ -18,6 +18,7 @@ import logotips from "../assets/logotips.svg";
 import Footer from "../components/Footer";
 import { useParams, Link } from "react-router-dom";
 
+
 const Detail = () => {
   const [count, setCount] = useState(5);
   const navigate = useNavigate();
@@ -136,7 +137,9 @@ const Detail = () => {
       </h1>
       <div className="flex justify-center flex-wrap gap-6 px-4 md:px-[50px] lg:px-[150px] py-5">
         {data.map((item) => (
-          <div
+          <Link
+          to="/shoping"
+          state={{ product: item }}
             key={item.id}
             className="relative border border-[#E5E5E5] rounded-xl p-4 bg-white shadow-sm hover:shadow-lg transition-all duration-300 w-[220px]"
           >
@@ -187,7 +190,7 @@ const Detail = () => {
                 </svg>
               </button>
             </div>
-          </div>
+          </Link>
         ))}
       </div>
       <div className="flex justify-evenly bg-[#F7F7F7] p-[30px]">
