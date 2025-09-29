@@ -1,5 +1,5 @@
-import React from "react";
-import Nav from "../components/Nav";
+import React, { useState, useEffect } from "react";
+              import Nav from "../components/Nav";
 import Banner from "../assets/Bannar.svg";
 import icon1 from "../assets/icon1.svg";
 import icon2 from "../assets/icon2.svg";
@@ -27,14 +27,35 @@ import person from "../assets/person.svg";
 import reting from "../assets/reting.svg";
 import logos from "../assets/logos.svg";
 import phots from "../assets/phots.svg";
-import logotips from "../assets/logotips.svg";
 import Footer from "../components/Footer";
 import { Link } from "react-router-dom";
 
 
 
+const data0 = [
+  { id: 1, name: "Robert Fox", text: "Matn 1" },
+  { id: 2, name: "Dianne Russell", text: "Matn 2" },
+  { id: 3, name: "Eleanor Pena", text: "Matn 3" },
+  { id: 4, name: "Cody Fisher", text: "Matn 4" },
+  { id: 5, name: "Devon Lane", text: "Matn 5" },
+  { id: 6, name: "Courtney Henry", text: "Matn 6" },
+];
+
 
 export default function Home() {
+  const [index, setIndex] = useState(0); 
+  const [visible, setVisible] = useState(3);
+
+  useEffect(() => {
+    const resize = () => {
+      if (window.innerWidth < 640) setVisible(1);
+      else if (window.innerWidth < 1024) setVisible(2);
+      else setVisible(3);
+    };
+    resize(); 
+    window.addEventListener("resize", resize);
+    return () => window.removeEventListener("resize", resize);
+  }, []);
   return (
     <div>
       <Nav />
@@ -428,35 +449,60 @@ export default function Home() {
         <h1 className="text-[#00B207] text-[18px] pl-[10px] pt-[10px]">Read More</h1>
        </div>
       </div>
-      <div className="bg-[#F2F2F2] p-[50px]">
-        <h1 className="text-[#1A1A1A] text-[32px] pl-[100px]">Client Testimonials</h1>
-        <div className="flex flex-wrap justify-evenly p-[50px]">
-          <div className="w-[420px] h-[200px] bg-white p-[20px] rounded-xl">
-          <p className="text-[#4D4D4D] w-[350px]">Pellentesque eu nibh eget mauris congue mattis mattis nec tellus. Phasellus imperdiet elit eu magna dictum, bibendum cursus velit sodales. Donec sed neque eget</p>
-          <div className="flex justify-between items-center p-[10px]">
-            <img src={person} alt="" />
-           <h1 className="text-[#1A1A1A] text-[16px]">Robert Fox</h1>
-           <img src={reting} alt="" />
-          </div>
-          </div>
-          <div className="w-[420px] h-[200px] bg-white p-[20px] rounded-xl">
-          <p className="text-[#4D4D4D] w-[350px]">Pellentesque eu nibh eget mauris congue mattis mattis nec tellus. Phasellus imperdiet elit eu magna dictum, bibendum cursus velit sodales. Donec sed neque eget</p>
-          <div className="flex justify-between items-center p-[10px]">
-            <img src={person} alt="" />
-           <h1 className="text-[#1A1A1A] text-[16px]">Dianne Russell</h1>
-           <img src={reting} alt="" />
-          </div>
-          </div>
-          <div className="w-[420px] h-[200px] bg-white p-[20px] rounded-xl">
-          <p className="text-[#4D4D4D] w-[350px]">Pellentesque eu nibh eget mauris congue mattis mattis nec tellus. Phasellus imperdiet elit eu magna dictum, bibendum cursus velit sodales. Donec sed neque eget</p>
-          <div className="flex justify-between items-center p-[10px]">
-            <img src={person} alt="" />
-           <h1 className="text-[#1A1A1A] text-[16px]">Eleanor Pena</h1>
-           <img src={reting} alt="" />
-          </div>
-          </div>
+      <div className="bg-[#F2F2F2] p-10 overflow-hidden">
+      <h1 className="text-2xl font-bold mb-6">Client Testimonials</h1>
+
+      <div className="relative">
+        <div
+          className="flex transition-transform duration-500"
+          style={{ transform: `translateX(-${(100 / visible) * index}%)` }}
+        >
+          {data0.map((item) => (
+            <div
+              key={item.id}
+              style={{ flex: `0 0 ${100 / visible}%` }}
+              className="px-2"
+            >
+              <div className="bg-white p-5 rounded-xl shadow h-[200px]">
+                <p className="text-gray-600">{item.text}</p>
+                <div className="flex justify-between items-center mt-4">
+                  <img src={person} alt="" />
+                  <h2 className="font-semibold">{item.name}</h2>
+                  <img src={reting} alt="" />
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
+
+        <button
+          onClick={() => setIndex((i) => Math.max(i - 1, 0))}
+          className="absolute top-1/2 left-0 -translate-y-1/2 bg-white px-3 py-1 rounded-full shadow"
+        >
+          ←
+        </button>
+        <button
+          onClick={() =>
+            setIndex((i) => Math.min(i + 1, data0.length - visible))
+          }
+          className="absolute top-1/2 right-0 -translate-y-1/2 bg-white px-3 py-1 rounded-full shadow"
+        >
+          →
+        </button>
       </div>
+
+      <div className="flex justify-center gap-2 mt-4">
+        {Array.from({ length: data0 .length - visible + 1 }).map((_, i) => (
+          <div
+            key={i}
+            onClick={() => setIndex(i)}
+            className={`w-3 h-3 rounded-full cursor-pointer ${
+              i === index ? "bg-black" : "bg-gray-400"
+            }`}
+          ></div>
+        ))}
+      </div>
+    </div>
       <div className="flex  justify-center p-[40px]">
         <img src={logos} alt="" />
       </div>
